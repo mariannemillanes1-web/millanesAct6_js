@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking App Activity</title>
+</head>
+<body>
+
+    <script>
+        // PART 1 – Declaring Functions
+        // Task 1
+        function startCooking() {
+            console.log("Let’s Cook Something Delicious!");
+        }
+
+        // Task 2
+        function ingredientsCount() {
+            let eggs = 4;
+            let tomatoes = 3;
+            let total = eggs + tomatoes;
+            console.log(`Total of Ingredients: ${total}`);
+        }
+
+        // Task 3
+        startCooking();
+        ingredientsCount();
+
+        // PART 2 – Function Parameters and Arguments
+        // Task 1
+        function addIngredient(ingredients = "Unknown Ingredient", amount) {
+            console.log(`Added ${ingredients} ${amount}`);
+        }
+
+        // Task 2
+        addIngredient("Eggs", 12);
+        addIngredient("Chicken", 50);
+        addIngredient(undefined, 12);
+
+        // PART 3 – Returning Values
+        // Task 1
+        function caloriesPerServing(serving) {
+            return serving * 150;
+        }
+
+        // Task 2
+        console.log("Calories per Serving (3):", caloriesPerServing(3));
+
+        // Task 3
+        function isHealthy(calories) {
+            return calories < 500 ? "Healthy" : "Not Healthy";
+        }
+
+        // Task 4
+        console.log("Is 300 calories healthy?", isHealthy(300));
+        console.log("Is 600 calories healthy?", isHealthy(600));
+
+        // PART 4 – Function Invocation
+        // Task 1
+        function multiplyServings(servings, guests) {
+            return servings * guests;
+        }
+
+        // Task 2
+        function recipeTotal(servings, guests) {
+            let total = multiplyServings(servings, guests);
+            return (total * 150) + 20;
+        }
+
+        // Task 3
+        let recipeCalories = recipeTotal(2, 4);
+        console.log("Recipe Total Calories:", recipeCalories);
+
+        // PART 5 – Scope Practice
+        // Task 1
+        const appName = "Cooking Master";
+
+        // Task 2
+        function printApp() {
+            console.log("App Name:", appName);
+
+            let dish = "Pasta";
+            console.log("Dish inside function:", dish);
+        }
+
+        printApp();
+
+        // Task 3
+        // console.log(dish); //  dish is not defined
+
+        // Task 4
+        // Observation: 'dish' is a local variable and can't accessed outside the function.
+
+        // PART 6 – Variable Hoisting
+        console.log("Recipe before declaration:", recipe); 
+        var recipe = "Spaghetti Bolognese";
+        console.log("Recipe after declaration:", recipe); 
+
+    </script>
+    
+</body>
+</html>
